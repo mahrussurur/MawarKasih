@@ -102,7 +102,7 @@
                     @if($donasi->bukti_transfer)
                     <div class="rounded-[28px] border border-gray-200 bg-white p-10 shadow-sm flex flex-col h-full lg:col-span-2">
                         <h2 class="mt-2 text-xl font-bold text-gray-900 flex justify-between items-center mb-6">Bukti Pembayaran</h2>
-                        <img src="{{ asset('storage/' . $donasi->bukti_transfer) }}" alt="Bukti Transfer" class="w-full object-cover rounded-2xl border border-gray-100">
+                        <img src="{{ get_webp_url($donasi->bukti_transfer) }}" alt="Bukti Transfer" class="w-full object-cover rounded-2xl border border-gray-100">
                     </div>
                     @else
                         <div class="rounded-[28px] border border-gray-200 bg-white p-10 shadow-sm flex flex-col h-full lg:col-span-2">

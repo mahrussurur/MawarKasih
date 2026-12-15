@@ -28,10 +28,11 @@ class GenerateWebpImage extends Command
             $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
             
             if (in_array($ext, ['jpg', 'jpeg', 'png'])) {
-                $webpPath = str_replace('original/', 'webp/', $file);
-                $info = pathinfo($webpPath);
-                $webpPath = $info['dirname'] . '/' . $info['filename'] . '.webp';
-                $originalDisk->makeDirectory($info['dirname']);
+                $relativeFromOriginal = substr(str_replace('\\', '/', $file), strlen('original/'));
+                $info = pathinfo($relativeFromOriginal);
+                $dirname = ($info['dirname'] ?? '.') === '.' ? '' : $info['dirname'] . '/';
+                $webpPath = 'webp/' . $dirname . $info['filename'] . '.webp';
+                $originalDisk->makeDirectory('webp/' . rtrim($dirname, '/'));
 
                 try {
                     $fullOriginalPath = $originalDisk->path($file);

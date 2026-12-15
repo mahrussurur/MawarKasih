@@ -69,16 +69,21 @@ class ImageService
             return;
         }
 
-        if (Storage::disk('public')->exists($originalPath)) {
-            Storage::disk('public')->delete($originalPath);
+        $normalizedPath = ltrim(str_replace('\\', '/', $originalPath), '/');
+
+        if (Storage::disk('public')->exists($normalizedPath)) {
+            Storage::disk('public')->delete($normalizedPath);
         }
 
-        $webpPath = str_replace('original/', 'webp/', $originalPath);
-        $info = pathinfo($webpPath);
-        $webpPath = $info['dirname'] . '/' . $info['filename'] . '.webp';
+        if (str_starts_with($normalizedPath, 'original/')) {
+            $relativeFromOriginal = substr($normalizedPath, strlen('original/'));
+            $info = pathinfo($relativeFromOriginal);
+            $dirname = ($info['dirname'] ?? '.') === '.' ? '' : $info['dirname'] . '/';
+            $webpPath = 'webp/' . $dirname . $info['filename'] . '.webp';
 
-        if (Storage::disk('public')->exists($webpPath)) {
-            Storage::disk('public')->delete($webpPath);
+            if (Storage::disk('public')->exists($webpPath)) {
+                Storage::disk('public')->delete($webpPath);
+            }
         }
     }
 }

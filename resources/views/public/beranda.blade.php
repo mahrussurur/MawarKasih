@@ -106,8 +106,8 @@
                         </div>
                         <div>
                             <div class="text-2xl font-extrabold text-white">{{ $item['value'] }}+</div>
-                            <div class="text-sm font-semibold text-gray-200">{{ $item['label'] }}</div>
-                            <div class="hidden lg:block text-xs text-gray-300 mt-0.5">{{ $item['desc'] }}</div>
+                            <div class="text-sm font-semibold text-gray-900">{{ $item['label'] }}</div>
+                            <div class="hidden lg:block text-xs text-gray-800 mt-0.5">{{ $item['desc'] }}</div>
                         </div>
                     </div>
                 @endforeach

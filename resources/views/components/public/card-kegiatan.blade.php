@@ -1,11 +1,11 @@
 <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition group">
 
-    {{-- Foto kegiatan --}}
-    {{-- Jika ada foto dari storage, gunakan: asset('storage/' . $kegiatan->foto) --}}
+    {{-- Foto kegiatan (WebP via helper untuk tampilan publik) --}}
     <div class="relative h-44 overflow-hidden bg-gray-100">
-        @if(!empty($kegiatan->foto))
-            <img src="{{ asset('storage/' . $kegiatan->foto) }}"
-                 alt="{{ $kegiatan->nama }}"
+        @php $fotoKegiatan = $kegiatan->foto_dokumentasi ?? $kegiatan->foto ?? null; @endphp
+        @if(!empty($fotoKegiatan))
+            <img src="{{ get_webp_url($fotoKegiatan) }}"
+                 alt="{{ $kegiatan->nama_kegiatan ?? $kegiatan->nama }}"
                  class="w-full h-full object-cover">
         @else
             {{-- Placeholder jika foto belum diisi admin --}}
